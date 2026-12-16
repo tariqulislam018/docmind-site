@@ -6,254 +6,242 @@
   <title>DocMind</title>
   <style>
     * { box-sizing: border-box; }
-
     :root {
-      /* Streamlit Default Dark Theme Palette */
+      --bg: #ffffff;
+      --sidebar-bg: #f0f2f6;
+      --surface: #ffffff;
+      --surface-hover: #f8f9fb;
+      --border: #d6dae0;
+      --text: #31333f;
+      --muted: #6c727f;
       --primary: #ff4b4b;
       --primary-hover: #ff3333;
-      --bg-main: #0e1117;
-      --bg-sidebar: #262730;
-      --bg-secondary: #1b1d24;
-      --bg-input: #131720;
-      --text-main: #fafafa;
-      --text-muted: rgba(250, 250, 250, 0.65);
-      --border: rgba(250, 250, 250, 0.16);
-      --border-strong: rgba(250, 250, 250, 0.28);
-
-      /* Streamlit Alert Colors (Dark Theme) */
-      --info-bg: rgba(0, 104, 201, 0.22);
-      --info-text: #8ecaff;
-      --warn-bg: rgba(255, 193, 7, 0.16);
-      --warn-text: #ffe082;
-      --err-bg: rgba(255, 75, 75, 0.18);
-      --err-text: #ff9e9e;
+      --info-bg: #e8f4fc;
+      --info-text: #0f4c81;
+      --warn-bg: #fff8e5;
+      --warn-text: #7c4a03;
+      --warn-border: #f5c242;
+      --err-bg: #ffe8e8;
+      --err-text: #8b1e1e;
+      --err-border: #e57373;
     }
-
     body {
       margin: 0;
-      font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 16px;
-      line-height: 1.6;
-      background-color: var(--bg-main);
-      color: var(--text-main);
+      font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
       min-height: 100vh;
     }
 
     /* Top Under Construction Notice Bar */
-    .top-banner {
-      background-color: var(--warn-bg);
+    .construction-bar {
+      background: var(--warn-bg);
+      border-bottom: 1px solid var(--warn-border);
       color: var(--warn-text);
-      border-bottom: 1px solid rgba(255, 193, 7, 0.35);
       padding: 8px 16px;
-      font-size: 14px;
+      font-size: 13px;
       text-align: center;
+      line-height: 1.4;
     }
 
-    /* Login Screen (layout="centered") */
+    /* Login View (matches layout="centered") */
     .login-container {
-      max-width: 730px;
+      max-width: 720px;
       margin: 0 auto;
-      padding: 64px 24px 48px;
+      padding: 64px 24px 40px;
     }
     .login-container h1 {
       font-size: 42px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      margin: 0 0 12px;
-      color: var(--text-main);
+      margin: 0 0 8px;
+      color: var(--text);
     }
     .login-container h3 {
       font-size: 20px;
       font-weight: 400;
-      line-height: 1.4;
-      color: var(--text-main);
+      color: var(--text);
       margin: 0 0 24px;
     }
     .st-form {
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 20px;
-      background-color: transparent;
+      background: var(--surface);
     }
-    .st-label {
+    label {
       display: block;
       font-size: 14px;
-      color: var(--text-main);
+      color: var(--text);
       margin-bottom: 8px;
     }
-    .st-text-input {
+    input[type="text"] {
       width: 100%;
-      background-color: var(--bg-sidebar);
-      color: var(--text-main);
-      border: 1px solid transparent;
+      padding: 10px 12px;
       border-radius: 8px;
-      padding: 10px 14px;
+      border: 1px solid var(--border);
+      background: var(--sidebar-bg);
+      color: var(--text);
       font-size: 15px;
-      font-family: inherit;
       outline: none;
     }
-    .st-text-input:focus {
+    input[type="text"]:focus {
+      background: var(--bg);
       border-color: var(--primary);
-      background-color: var(--bg-input);
     }
-
-    /* Streamlit Buttons */
     .st-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--bg-sidebar);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 14px;
-      min-height: 38px;
-      font-size: 14px;
-      font-weight: 400;
-      font-family: inherit;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      transition: background 0.12s ease, border-color 0.12s ease;
     }
     .st-btn:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+      background: var(--surface-hover);
+      border-color: #b8bec8;
     }
     .st-btn-submit {
       margin-top: 14px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 400;
+      padding: 8px 16px;
+    }
+    .st-btn-submit:hover {
+      border-color: var(--primary);
+      color: var(--primary);
     }
     .st-btn-block {
       width: 100%;
       margin-top: 8px;
     }
-
-    /* Alerts (st.info, st.warning, st.error) */
-    .st-alert {
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-size: 15px;
-      line-height: 1.5;
-      margin: 12px 0;
-    }
-    .st-alert-info {
-      background-color: var(--info-bg);
-      color: var(--info-text);
-    }
-    .st-alert-warning {
-      background-color: var(--warn-bg);
-      color: var(--warn-text);
-    }
-    .st-alert-error {
-      background-color: var(--err-bg);
+    .st-error {
+      margin-top: 12px;
+      background: var(--err-bg);
       color: var(--err-text);
-    }
-
-    /* Main Room Layout */
-    .app-layout {
-      display: none;
-      min-height: calc(100vh - 38px);
-    }
-
-    /* Sidebar (#262730) */
-    .sidebar {
-      width: 336px;
-      flex-shrink: 0;
-      background-color: var(--bg-sidebar);
-      padding: 36px 24px 48px;
-    }
-    .sidebar h2 {
-      font-size: 18px;
-      font-weight: 600;
-      margin: 0 0 12px;
-      color: var(--text-main);
-    }
-    .sidebar p {
-      font-size: 14px;
-      margin: 6px 0 12px;
-      color: var(--text-main);
-    }
-    .sidebar .st-alert {
+      border-radius: 8px;
       padding: 12px 14px;
       font-size: 14px;
     }
-    .st-divider {
+
+    /* Main App Layout */
+    .main-shell {
+      display: none;
+      min-height: calc(100vh - 36px);
+    }
+    .st-sidebar {
+      width: 310px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      padding: 28px 20px;
+    }
+    .st-sidebar h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+    .st-sidebar p {
+      font-size: 14px;
+      margin: 6px 0 10px;
+      color: var(--text);
+    }
+    .st-info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin: 10px 0 12px;
+    }
+    .st-warning {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin: 10px 0;
+    }
+    hr.st-divider {
       border: none;
       border-top: 1px solid var(--border);
       margin: 20px 0;
     }
-
-    /* Streamlit File Uploader Look */
-    .st-file-uploader {
-      margin-top: 8px;
-    }
-    .st-dropzone {
-      background-color: var(--bg-input);
-      border: 1px dashed var(--border-strong);
+    .st-uploader {
+      background: var(--sidebar-bg);
+      border: 1px dashed #b8bec8;
       border-radius: 8px;
       padding: 14px 12px;
+      margin-top: 6px;
     }
-    .st-dropzone input[type="file"] {
+    .st-uploader input[type="file"] {
       width: 100%;
       font-size: 13px;
-      color: var(--text-muted);
-      font-family: inherit;
+      color: var(--text);
     }
-    .st-file-meta {
+    .st-uploader-sub {
       font-size: 12px;
-      color: var(--text-muted);
-      margin-top: 8px;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
-    /* Main Content Area */
-    .main-content {
+    .st-main {
       flex: 1;
       display: flex;
       justify-content: center;
-      padding: 64px 24px 120px;
+      padding: 48px 24px 115px;
+      background: var(--bg);
     }
-    .main-column {
+    .st-main-inner {
       width: 100%;
-      max-width: 730px;
+      max-width: 720px;
     }
-    .main-column h1 {
+    .st-main-inner h1 {
       font-size: 42px;
       font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.025em;
-      margin: 0 0 8px;
-      color: var(--text-main);
+      margin: 0 0 6px;
+      color: var(--text);
     }
     .st-caption {
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--muted);
       margin-bottom: 18px;
     }
     .st-caption code {
-      font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 13px;
-      color: #ff6c6c;
-      background-color: var(--bg-sidebar);
+      background: var(--sidebar-bg);
+      color: var(--primary);
       padding: 2px 6px;
       border-radius: 4px;
+      font-size: 13px;
+    }
+    .st-main-info {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 24px;
     }
 
-    /* Messages */
-    .st-system-caption {
+    .st-system-msg {
       font-size: 13px;
-      color: var(--text-muted);
-      margin: 14px 0;
+      color: var(--muted);
+      margin: 10px 0;
     }
-    .st-chat-message {
+    .st-chat-msg {
       display: flex;
+      gap: 12px;
+      padding: 12px 0;
       align-items: flex-start;
-      gap: 14px;
-      padding: 16px;
-      border-radius: 8px;
-      margin-bottom: 12px;
-      background-color: transparent;
-    }
-    .st-chat-message.assistant {
-      background-color: var(--bg-sidebar);
     }
     .st-avatar {
       width: 32px;
@@ -263,123 +251,102 @@
       align-items: center;
       justify-content: center;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 600;
       flex-shrink: 0;
-      margin-top: 2px;
     }
-    .st-chat-message.user .st-avatar {
-      background-color: var(--primary);
+    .st-chat-msg.user .st-avatar {
+      background: #ff4b4b;
       color: #ffffff;
     }
-    .st-chat-message.assistant .st-avatar {
-      background-color: #0068c9;
-      color: #ffffff;
+    .st-chat-msg.assistant .st-avatar {
+      background: #f0f2f6;
+      color: #31333f;
+      border: 1px solid var(--border);
     }
     .st-chat-body {
-      flex: 1;
-      font-size: 16px;
-      line-height: 1.6;
-      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
+      padding-top: 4px;
     }
 
-    /* Bottom Chat Input Dock */
-    .st-chat-input-dock {
+    .st-chat-input-wrap {
       position: fixed;
-      left: 336px;
+      left: 310px;
       right: 0;
       bottom: 0;
-      background: linear-gradient(to top, var(--bg-main) 72%, rgba(14, 17, 23, 0));
-      padding: 20px 24px 24px;
+      background: var(--bg);
+      padding: 14px 24px 22px;
       display: flex;
       justify-content: center;
     }
     .st-chat-input-box {
       width: 100%;
-      max-width: 730px;
+      max-width: 720px;
       display: flex;
       align-items: center;
       gap: 8px;
-      background-color: var(--bg-sidebar);
-      border: 1px solid transparent;
-      border-radius: 12px;
-      padding: 6px 10px 6px 16px;
-    }
-    .st-chat-input-box:focus-within {
-      border-color: var(--primary);
-      background-color: var(--bg-input);
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px 6px 14px;
     }
     .st-chat-input-box input {
       flex: 1;
+      background: transparent !important;
+      border: none !important;
+      padding: 8px 4px !important;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .st-chat-input-box button {
       background: transparent;
       border: none;
-      color: var(--text-main);
-      font-size: 16px;
-      font-family: inherit;
-      padding: 8px 4px;
-      outline: none;
-    }
-    .st-chat-input-box input::placeholder {
-      color: var(--text-muted);
-    }
-    .st-send-btn {
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      color: var(--muted);
       font-size: 14px;
       font-weight: 600;
-      font-family: inherit;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
     }
-    .st-send-btn:hover {
-      color: var(--primary);
-      background-color: rgba(255, 75, 75, 0.1);
+    .st-chat-input-box button:hover {
+      background: #e2e6ed;
+      color: var(--text);
     }
 
     @media (max-width: 820px) {
-      .app-layout {
-        flex-direction: column;
-      }
-      .sidebar {
-        width: 100%;
-        padding: 24px 20px;
-      }
-      .main-content {
-        padding: 36px 20px 120px;
-      }
-      .st-chat-input-dock {
-        left: 0;
-      }
+      .main-shell { flex-direction: column; }
+      .st-sidebar { width: 100%; }
+      .st-chat-input-wrap { left: 0; }
     }
   </style>
 </head>
 <body>
-  <div class="top-banner">
-    <strong>Under Construction:</strong> This page replicates the Streamlit DocMind interface—PDF OCR/FAISS processing and <code>@ai</code> Ollama inference require an active Colab/GPU runtime.
+  <div class="construction-bar">
+    <strong>Under Construction:</strong> Live PDF processing and <code>@ai</code> Ollama inference require an active GPU/Colab runtime and are paused on this static page.
   </div>
 
-  <!-- Login View -->
+  <!-- Login Screen -->
   <div id="loginView" class="login-container">
     <h1>DocMind</h1>
     <h3>Enter your name to join the DocMind collaborative room</h3>
 
-    <form class="st-form" onsubmit="handleLogin(event)">
-      <label class="st-label" for="nameInput">Your Name</label>
-      <input id="nameInput" class="st-text-input" type="text" autocomplete="off" />
+    <form class="st-form" onsubmit="handleJoin(event)">
+      <label for="nameInput">Your Name</label>
+      <input id="nameInput" type="text" autocomplete="off" />
       <button type="submit" class="st-btn st-btn-submit">Join DocMind</button>
-      <div id="loginError" class="st-alert st-alert-error" style="display: none;">Please enter a valid name.</div>
+      <div id="loginError" class="st-error" style="display: none;">Please enter a valid name.</div>
     </form>
   </div>
 
-  <!-- Room View -->
-  <div id="roomView" class="app-layout">
-    <aside class="sidebar">
+  <!-- Main Room View -->
+  <div id="roomView" class="main-shell">
+    <aside class="st-sidebar">
       <h2>Session Control</h2>
       <p id="sidebarUser"></p>
-      <div class="st-alert st-alert-info">
+      <div class="st-info">
         Current Model:<br />
         <strong id="sidebarModel">llama3.2:1b</strong>
       </div>
@@ -389,15 +356,13 @@
       <hr class="st-divider" />
 
       <h2>Shared Document</h2>
-      <div class="st-alert st-alert-warning">No PDF loaded yet.</div>
-      <div id="pdfFeedback" style="display: none;"></div>
+      <div class="st-warning">No PDF loaded yet.</div>
+      <div id="pdfStatus" style="display: none;"></div>
 
-      <div class="st-file-uploader">
-        <label class="st-label" for="pdfInput">Upload PDF for the group</label>
-        <div class="st-dropzone">
-          <input id="pdfInput" type="file" accept=".pdf,application/pdf" />
-          <div class="st-file-meta">Limit 200MB per file • PDF</div>
-        </div>
+      <div class="st-uploader">
+        <label for="pdfFile">Upload PDF for the group</label>
+        <input id="pdfFile" type="file" accept=".pdf,application/pdf" />
+        <div class="st-uploader-sub">Limit 200MB per file • PDF</div>
       </div>
 
       <button type="button" class="st-btn st-btn-block" onclick="handleProcessPdf()">Process PDF</button>
@@ -405,26 +370,26 @@
       <hr class="st-divider" />
 
       <button type="button" class="st-btn st-btn-block" onclick="renderRoom()">Refresh Messages</button>
-      <button type="button" class="st-btn st-btn-block" onclick="handleClearHistory()">Clear Room History</button>
+      <button type="button" class="st-btn st-btn-block" onclick="handleClear()">Clear Room History</button>
     </aside>
 
-    <main class="main-content">
-      <div class="main-column">
+    <main class="st-main">
+      <div class="st-main-inner">
         <h1>DocMind</h1>
         <div id="roomCaption" class="st-caption"></div>
 
-        <div class="st-alert st-alert-info">
+        <div class="st-main-info">
           Instructions: Type normally to chat with friends in DocMind. Type '@ai [your question]' to ask about the uploaded PDF.
         </div>
 
-        <div id="messagesList"></div>
+        <div id="roomMessages"></div>
       </div>
     </main>
 
-    <div class="st-chat-input-dock">
+    <div class="st-chat-input-wrap">
       <form class="st-chat-input-box" onsubmit="handleChatSubmit(event)">
         <input id="chatInput" type="text" placeholder="Type a message or '@ai [question]'..." autocomplete="off" />
-        <button type="submit" class="st-send-btn">Send</button>
+        <button type="submit">Send</button>
       </form>
     </div>
   </div>
@@ -434,7 +399,105 @@
     let username = "";
     let messages = [];
 
-    function escapeHtml(text) {
+    function esc(text) {
       return String(text)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleJoin(event) {
+      event.preventDefault();
+      const input = document.getElementById("nameInput");
+      const err = document.getElementById("loginError");
+      const cleanName = input.value.trim();
+
+      if (!cleanName) {
+        err.style.display = "block";
+        return;
+      }
+
+      err.style.display = "none";
+      username = cleanName;
+      messages.push({
+        role: "system",
+        content: `${cleanName} has joined DocMind.`
+      });
+
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("roomView").style.display = "flex";
+      syncLabels();
+      renderRoom();
+    }
+
+    function handleLogout() {
+      username = "";
+      document.getElementById("nameInput").value = "";
+      document.getElementById("roomView").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+    }
+
+    function syncLabels() {
+      document.getElementById("sidebarUser").textContent = `User: ${username}`;
+      document.getElementById("sidebarModel").textContent = ACTIVE_MODEL;
+      document.getElementById("roomCaption").innerHTML =
+        `Logged in as: ${esc(username)} | Active LLM: <code>${esc(ACTIVE_MODEL)}</code>`; }  function handleProcessPdf() { const fileInput = document.getElementById("pdfFile"); const statusEl = document.getElementById("pdfStatus"); const file = fileInput.files && fileInput.files[0]; const targetName = file ? ` (${file.name})` : "";
+
+      statusEl.className = "st-warning";
+      statusEl.style.display = "block";
+      statusEl.textContent =
+        `Under Construction: PDF upload and processing${targetName} require an active GPU/Colab runtime and are unavailable on this static site.`;
+    }
+
+    function handleChatSubmit(event) {
+      event.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      messages.push({
+        role: "user",
+        sender: username || "Anonymous",
+        content: text
+      });
+
+      if (text.toLowerCase().startsWith("@ai")) {
+        const question = text.slice(3).trim();
+        const reply = question
+          ? `Under Construction: Live document Q&A with ${ACTIVE_MODEL} requires an active GPU/Colab runtime and is unavailable on this static site. Question: "${question}"`
+          : `Under Construction: Please type a question after the @ai prefix. Live ${ACTIVE_MODEL} responses require an active GPU/Colab runtime.`;
+
+        messages.push({
+          role: "assistant",
+          sender: "DocMind AI",
+          model: ACTIVE_MODEL,
+          content: reply
+        });
+      }
+
+      input.value = "";
+      renderRoom();
+    }
+
+    function handleClear() {
+      messages = [];
+      renderRoom();
+    }
+
+    function renderRoom() {
+      const container = document.getElementById("roomMessages");
+      container.innerHTML = "";
+
+      for (const msg of messages) {
+        if (msg.role === "system") {
+          const el = document.createElement("div");
+          el.className = "st-system-msg";
+          el.textContent = msg.content;
+          container.appendChild(el);
+        } else if (msg.role === "assistant") {
+          const row = document.createElement("div");
+          row.className = "st-chat-msg assistant";
+          row.innerHTML = `
+            <div class="st-avatar">AI</div>
+            <div class="st-chat-body">
