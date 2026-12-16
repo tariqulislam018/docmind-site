@@ -274,7 +274,7 @@
       <hr class="divider" />
 
       <h2>Document</h2>
-      <div id="docStatusBanner" class="doc-status warn">No PDF loaded yet.</div>
+      <div id="docStatus" class="doc-status warn">No PDF loaded yet.</div>
 
       <span class="upload-label">Upload PDF</span>
       <div class="dropzone">
@@ -320,7 +320,7 @@
 
   <script>
     const ACTIVE_MODEL = "gemma2:2b";
-    let uploadedPdfName = null;
+    let pdfProcessed = false;
     let messages = [];
 
     function escapeHtml(str) {
@@ -340,34 +340,33 @@
       const file = input.files && input.files[0];
       const nameSpan = document.getElementById("selectedFileName");
       const processBtn = document.getElementById("processPdfBtn");
+      pdfProcessed = false;
       if (file) {
-        uploadedPdfName = file.name;
         nameSpan.textContent = file.name;
         processBtn.style.display = "inline-flex";
-        const banner = document.getElementById("docStatusBanner");
-        banner.className = "doc-status ok";
-        banner.textContent = `Uploaded: ${file.name}`;
       } else {
-        uploadedPdfName = null;
         nameSpan.textContent = "";
         processBtn.style.display = "none";
       }
     }
 
     function handleProcessClick() {
-      if (!uploadedPdfName) {
+      const input = document.getElementById("pdfInput");
+      const file = input.files && input.files[0];
+      const banner = document.getElementById("docStatus");
+      if (!file) {
         messages.push({
           role: "assistant",
           model: ACTIVE_MODEL,
           content: "please upload a pdf."
         });
-      } else {
-        messages.push({
-          role: "assistant",
-          model: ACTIVE_MODEL,
-          content: "This feature is currently under construction due to high traffic and server overload. Please try again later."
-        });
+        renderMessages();
+        return;
       }
+
+      pdfProcessed = true;
+      banner.className = "doc-status ok";
+      banner.textContent = `Active PDF: ${file.name}`;
       renderMessages();
     }
 
@@ -382,8 +381,8 @@
         content: text
       });
 
-      const reply = uploadedPdfName
-        ? "Sorry, this is currently under construction and experiencing high traffic/overload right now. Please try again later."
+      const reply = pdfProcessed
+        ? "It's under construction right now, or too many people are using it and the server is overloaded. Please try again later."
         : "please upload a pdf.";
 
       messages.push({
