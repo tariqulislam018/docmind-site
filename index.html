@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocMind — Under Construction</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .badge {
+      display: inline-block;
+      background: #f59e0b;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { color: #cbd5e1; line-height: 1.5; }
+    .box {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      background: #0f172a;
+      border: 1px dashed #475569;
+    }
+    button {
+      margin-top: 10px;
+      background: #38bdf8;
+      color: #0f172a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .notice {
+      margin-top: 12px;
+      color: #fbbf24;
+      font-size: 14px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">UNDER CONSTRUCTION</span>
+    <h1>DocMind</h1>
+    <p>
+      Collaborative study room &amp; local document Q&amp;A is currently under construction.
+      Because full RAG and local model inference require GPU/runtime compute, live PDF
+      processing and Q&amp;A are paused on this static page.
+    </p>
+
+    <div class="box">
+      <label for="pdfInput"><strong>Try PDF / Question Preview:</strong></label><br /><br />
+      <input id="pdfInput" type="file" accept="application/pdf" /><br /><br />
+      <input id="qInput" type="text" placeholder="Ask a question..." style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; box-sizing: border-box;" />
+      <button type="button" onclick="showConstruction()">Submit</button>
+      <div id="statusMsg" class="notice">
+        Under construction: PDF upload and AI question answering require an active GPU/Ollama runtime and are not live on this static site yet.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showConstruction() {
+      document.getElementById("statusMsg").style.display = "block";
+    }
+  </script>
+</body>
+</html>
