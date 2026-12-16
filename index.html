@@ -3,28 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DocMind</title>
+  <title>DocuMind Study Room</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     * { box-sizing: border-box; }
     :root {
       --bg: #ffffff;
       --sidebar-bg: #f0f2f6;
-      --surface: #ffffff;
-      --surface-hover: #f8f9fb;
-      --border: #d6dae0;
       --text: #31333f;
       --muted: #6c727f;
-      --primary: #ff4b4b;
+      --border: #d6dae0;
+      --btn-border: #d0d5dd;
+      --btn-hover: #f9fafb;
       --info-bg: #e8f4fc;
-      --info-text: #0f4c81;
-      --warn-bg: #fff8e5;
-      --warn-text: #7c4a03;
+      --info-text: #0f528a;
+      --warn-bg: #fff8e6;
+      --warn-text: #7a5200;
       --ok-bg: #e6f4ea;
       --ok-text: #137333;
       --err-bg: #ffe8e8;
       --err-text: #8b1e1e;
     }
+
     body {
       margin: 0;
       font-family: "Source Sans Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -33,245 +33,36 @@
       min-height: 100vh;
     }
 
-    /* Login View (matches layout="centered") */
-    .login-container {
+    /* Optional Login View (shown if user clicks "Log Out / Change Name") */
+    .login-wrap {
+      display: none;
       max-width: 720px;
       margin: 0 auto;
       padding: 64px 24px 40px;
     }
-    .login-container h1 {
-      font-size: 42px;
+    .login-wrap h1 {
+      font-size: 40px;
       font-weight: 700;
       margin: 0 0 8px;
-      color: var(--text);
     }
-    .login-container h3 {
+    .login-wrap h3 {
       font-size: 20px;
       font-weight: 400;
-      color: var(--text);
       margin: 0 0 24px;
     }
-    .st-form {
+    .login-card {
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 20px;
-      background: var(--surface);
+      background: var(--bg);
     }
-    label {
+    .login-card label {
       display: block;
       font-size: 14px;
-      color: var(--text);
       margin-bottom: 8px;
     }
-    input[type="text"] {
+    .login-card input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--sidebar-bg);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-    }
-    input[type="text"]:focus {
-      background: var(--bg);
-      border-color: var(--primary);
-    }
-    .st-btn {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 14px;
-      font-size: 14px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.12s ease, border-color 0.12s ease;
-    }
-    .st-btn:hover {
-      background: var(--surface-hover);
-      border-color: #b8bec8;
-    }
-    .st-btn-submit {
-      margin-top: 14px;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-weight: 400;
-      padding: 8px 16px;
-    }
-    .st-btn-submit:hover {
-      border-color: var(--primary);
-      color: var(--primary);
-    }
-    .st-btn-block {
-      width: 100%;
-      margin-top: 8px;
-    }
-    .st-error {
-      margin-top: 12px;
-      background: var(--err-bg);
-      color: var(--err-text);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-    }
-
-    /* Main App Layout */
-    .main-shell {
-      display: none;
-      min-height: 100vh;
-    }
-    .st-sidebar {
-      width: 310px;
-      flex-shrink: 0;
-      background: var(--sidebar-bg);
-      padding: 28px 20px;
-    }
-    .st-sidebar h2 {
-      font-size: 16px;
-      font-weight: 600;
-      margin: 0 0 12px;
-      color: var(--text);
-    }
-    .st-sidebar p {
-      font-size: 14px;
-      margin: 6px 0 10px;
-      color: var(--text);
-    }
-    .st-info {
-      background: var(--info-bg);
-      color: var(--info-text);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-      line-height: 1.45;
-      margin: 10px 0 12px;
-    }
-    .st-warning {
-      background: var(--warn-bg);
-      color: var(--warn-text);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-      line-height: 1.45;
-      margin: 10px 0;
-    }
-    .st-success {
-      background: var(--ok-bg);
-      color: var(--ok-text);
-      border-radius: 8px;
-      padding: 12px 14px;
-      font-size: 14px;
-      line-height: 1.45;
-      margin: 10px 0;
-    }
-    hr.st-divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 20px 0;
-    }
-    .st-uploader {
-      background: var(--sidebar-bg);
-      border: 1px dashed #b8bec8;
-      border-radius: 8px;
-      padding: 14px 12px;
-      margin-top: 6px;
-    }
-    .st-uploader input[type="file"] {
-      width: 100%;
-      font-size: 13px;
-      color: var(--text);
-    }
-    .st-uploader-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    .st-main {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      padding: 48px 24px 115px;
-      background: var(--bg);
-    }
-    .st-main-inner {
-      width: 100%;
-      max-width: 720px;
-    }
-    .st-main-inner h1 {
-      font-size: 42px;
-      font-weight: 700;
-      margin: 0 0 6px;
-      color: var(--text);
-    }
-    .st-caption {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .st-caption code {
-      background: var(--sidebar-bg);
-      color: var(--primary);
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-size: 13px;
-    }
-    .st-main-info {
-      background: var(--info-bg);
-      color: var(--info-text);
-      border-radius: 8px;
-      padding: 14px 16px;
-      font-size: 15px;
-      line-height: 1.45;
-      margin-bottom: 24px;
-    }
-
-    .st-system-msg {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 10px 0;
-    }
-    .st-chat-msg {
-      display: flex;
-      gap: 12px;
-      padding: 12px 0;
-      align-items: flex-start;
-    }
-    .st-avatar {
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .st-chat-msg.user .st-avatar {
-      background: #ff4b4b;
-      color: #ffffff;
-    }
-    .st-chat-msg.assistant .st-avatar {
-      background: #f0f2f6;
-      color: #31333f;
-      border: 1px solid var(--border);
-    }
-    .st-chat-body {
-      font-size: 15px;
-      line-height: 1.55;
-      color: var(--text);
-      white-space: pre-wrap;
-      word-break: break-word;
-      padding-top: 4px;
-    }
-
-    .st-chat-input-wrap {
-      position: fixed;
-      left: 310px;
-      right: 0;
-      bottom: 0;
+      border: 1px solid var
