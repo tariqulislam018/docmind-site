@@ -33,49 +33,6 @@
       min-height: 100vh;
     }
 
-    /* Optional Login View (shown if user clicks "Log Out / Change Name") */
-    .login-wrap {
-      display: none;
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 64px 24px 40px;
-    }
-    .login-wrap h1 {
-      font-size: 40px;
-      font-weight: 700;
-      margin: 0 0 8px;
-    }
-    .login-wrap h3 {
-      font-size: 20px;
-      font-weight: 400;
-      margin: 0 0 24px;
-    }
-    .login-card {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 20px;
-      background: var(--bg);
-    }
-    .login-card label {
-      display: block;
-      font-size: 14px;
-      margin-bottom: 8px;
-    }
-    .login-card input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--sidebar-bg);
-      color: var(--text);
-      font-size: 15px;
-      outline: none;
-    }
-    .login-card input:focus {
-      background: var(--bg);
-      border-color: #ff4b4b;
-    }
-
     /* Main Layout */
     .app-shell {
       display: flex;
@@ -95,11 +52,6 @@
       margin: 0 0 14px;
       color: var(--text);
     }
-    .sidebar-user {
-      font-size: 14px;
-      margin: 0 0 14px;
-      color: var(--text);
-    }
     .model-box {
       background: var(--info-bg);
       color: var(--info-text);
@@ -107,7 +59,7 @@
       padding: 14px 16px;
       font-size: 14px;
       line-height: 1.45;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
     .st-btn {
       background: var(--bg);
@@ -239,11 +191,6 @@
     }
 
     /* Chat Messages */
-    .system-note {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 10px 0;
-    }
     .chat-entry {
       display: flex;
       gap: 12px;
@@ -279,7 +226,7 @@
       padding-top: 3px;
     }
 
-    /* Bottom Chat Input */
+    /* Bottom Question Input */
     .chat-dock {
       position: fixed;
       left: 310px;
@@ -339,28 +286,11 @@
   </style>
 </head>
 <body>
-  <!-- Login View (only visible after clicking "Log Out / Change Name") -->
-  <div id="loginView" class="login-wrap">
-    <h1>DocuMind Study Room</h1>
-    <h3>Enter your name to join the study room</h3>
-    <form class="login-card" onsubmit="handleLogin(event)">
-      <label for="loginNameInput">Your Name</label>
-      <input id="loginNameInput" type="text" placeholder="Enter your name" autocomplete="off" />
-      <button type="submit" class="st-btn st-btn-spaced">Join Study Room</button>
-    </form>
-  </div>
-
-  <!-- Main Study Room View -->
-  <div id="appView" class="app-shell">
+  <div class="app-shell">
     <aside class="sidebar">
-      <h2>Session Control</h2>
-      <p id="sidebarUserText" class="sidebar-user">User: XYZ</p>
       <div class="model-box">
-        Current Model: <strong id="sidebarModelText">gemma2:2b</strong>
+        Current Model: <strong>gemma2:2b</strong>
       </div>
-      <button type="button" class="st-btn st-btn-block" onclick="logoutToLogin()">Log Out / Change Name</button>
-
-      <hr class="divider" />
 
       <h2>Shared Document</h2>
       <div id="docStatusBanner" class="doc-status warn">No PDF loaded yet.</div>
@@ -389,36 +319,31 @@
     <main class="main-area">
       <div class="main-inner">
         <h1>DocuMind Study Room</h1>
-        <div id="headerCaption" class="caption-line">
-          Logged in as: XYZ | Active LLM: <code>gemma2:2b</code>
+        <div class="caption-line">
+          Active LLM: <code>gemma2:2b</code>
         </div>
 
         <div class="instructions-banner">
-          Instructions: Type normally to chat with friends. Type '@ai [your question]' to ask the bot about the uploaded PDF.
+          Instructions: Upload a PDF in the sidebar, then ask a question to the AI about the uploaded PDF.
         </div>
 
-        <div id="chatFeed">
-          <div class="system-note">XYZ has joined the study room.</div>
-        </div>
+        <div id="chatFeed"></div>
       </div>
     </main>
 
     <div class="chat-dock">
-      <form class="chat-bar" onsubmit="handleChatSubmit(event)">
-        <input id="chatInput" type="text" placeholder="Type a message or '@ai [question]'..." autocomplete="off" />
-        <button type="submit" class="send-arrow" title="Send" aria-label="Send">&#8593;</button>
+      <form class="chat-bar" onsubmit="handleQuestionSubmit(event)">
+        <input id="questionInput" type="text" placeholder="Ask a question to the AI about the PDF..." autocomplete="off" />
+        <button type="submit" class="send-arrow" title="Ask AI" aria-label="Ask AI">&#8593;</button>
       </form>
     </div>
   </div>
 
   <script>
     const ACTIVE_MODEL = "gemma2:2b";
-    let currentUser = "XYZ";
     let activeDocName = null;
     let docChunks = [];
-    let messages = [
-      { role: "system", content: "XYZ has joined the study room." }
-    ];
+    let messages = [];
 
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc =
@@ -431,31 +356,6 @@
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    }
-
-    function syncSessionUI() {
-      document.getElementById("sidebarUserText").textContent = `User: ${currentUser}`;
-      document.getElementById("sidebarModelText").textContent = ACTIVE_MODEL;
-      document.getElementById("headerCaption").innerHTML =
-        `Logged in as: ${escapeHtml(currentUser)} | Active LLM: <code>${escapeHtml(ACTIVE_MODEL)}</code>`;
-    }
-
-    function logoutToLogin() {
-      document.getElementById("loginNameInput").value = "";
-      document.getElementById("appView").style.display = "none";
-      document.getElementById("loginView").style.display = "block";
-    }
-
-    function handleLogin(e) {
-      e.preventDefault();
-      const val = document.getElementById("loginNameInput").value.trim();
-      if (!val) return;
-      currentUser = val;
-      messages.push({ role: "system", content: `${currentUser} has joined the study room.` });
-      document.getElementById("loginView").style.display = "none";
-      document.getElementById("appView").style.display = "flex";
-      syncSessionUI();
-      renderMessages();
     }
 
     function triggerPdfPicker() {
@@ -533,49 +433,41 @@
 
         feedback.className = "feedback-box ok";
         feedback.textContent = `Processed ${chunks.length} chunks from ${file.name}.`;
-
-        messages.push({
-          role: "system",
-          content: `${currentUser} uploaded and processed: ${file.name}`
-        });
-        renderMessages();
       } catch (err) {
         feedback.className = "feedback-box err";
         feedback.textContent = `Failed to process PDF: ${err.message}`;
       }
     }
 
-    function handleChatSubmit(e) {
+    function handleQuestionSubmit(e) {
       e.preventDefault();
-      const input = document.getElementById("chatInput");
-      const text = input.value.trim();
-      if (!text) return;
+      const input = document.getElementById("questionInput");
+      const raw = input.value.trim();
+      if (!raw) return;
+
+      const question = raw.toLowerCase().startsWith("@ai") ? raw.slice(3).trim() : raw;
 
       messages.push({
         role: "user",
-        sender: currentUser,
-        content: text
+        sender: "You",
+        content: question || raw
       });
 
-      if (text.toLowerCase().startsWith("@ai")) {
-        const question = text.slice(3).trim();
-        let reply = "";
-
-        if (!activeDocName || !docChunks.length) {
-          reply = "Please upload and process a PDF document in the sidebar first.";
-        } else if (!question) {
-          reply = "Please type a question after the @ai prefix.";
-        } else {
-          const top = findTopPassages(question, 2);
-          reply = `Relevant passages from ${activeDocName}:\n\n${top.join("\n\n")}`;
-        }
-
-        messages.push({
-          role: "assistant",
-          model: ACTIVE_MODEL,
-          content: reply
-        });
+      let reply = "";
+      if (!activeDocName || !docChunks.length) {
+        reply = "Please upload and process a PDF document in the sidebar first.";
+      } else if (!question) {
+        reply = "Please type a question about the uploaded PDF.";
+      } else {
+        const top = findTopPassages(question, 2);
+        reply = `Relevant passages from ${activeDocName}:\n\n${top.join("\n\n")}`;
       }
+
+      messages.push({
+        role: "assistant",
+        model: ACTIVE_MODEL,
+        content: reply
+      });
 
       input.value = "";
       renderMessages();
@@ -591,12 +483,7 @@
       feed.innerHTML = "";
 
       for (const msg of messages) {
-        if (msg.role === "system") {
-          const div = document.createElement("div");
-          div.className = "system-note";
-          div.textContent = msg.content;
-          feed.appendChild(div);
-        } else if (msg.role === "assistant") {
+        if (msg.role === "assistant") {
           const row = document.createElement("div");
           row.className = "chat-entry assistant";
           row.innerHTML = `
@@ -605,7 +492,7 @@
           `;
           feed.appendChild(row);
         } else {
-          const sender = msg.sender || "Anonymous";
+          const sender = msg.sender || "You";
           const row = document.createElement("div");
           row.className = "chat-entry user";
           row.innerHTML = `
@@ -617,7 +504,6 @@
       }
     }
 
-    syncSessionUI();
     renderMessages();
   </script>
 </body>
