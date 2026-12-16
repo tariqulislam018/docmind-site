@@ -17,20 +17,22 @@
       --accent: #ff4b4b;
       --accent-hover: #ff6464;
       --info-bg: #13293d;
-      --info-border: #1d4ed8;
       --warn-bg: rgba(245, 158, 11, 0.14);
       --warn-border: #f59e0b;
       --warn-text: #fde68a;
+      --err-bg: rgba(239, 68, 68, 0.16);
+      --err-border: #ef4444;
+      --err-text: #fecaca;
     }
     body {
       margin: 0;
-      font-family: "Source Sans Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       min-height: 100vh;
     }
 
-    /* Top Construction Strip */
+    /* Top Under Construction Strip */
     .top-banner {
       background: var(--warn-bg);
       border-bottom: 1px solid var(--warn-border);
@@ -38,27 +40,26 @@
       padding: 8px 16px;
       font-size: 13px;
       text-align: center;
+      line-height: 1.4;
     }
 
-    /* Login View (matches layout="centered" login screen) */
-    .login-wrapper {
+    /* Centered Login View */
+    .login-wrap {
       max-width: 720px;
       margin: 0 auto;
       padding: 56px 24px;
     }
-    .login-wrapper h1 {
+    .login-wrap h1 {
       font-size: 42px;
-      font-weight: 700;
       margin: 0 0 8px;
-      letter-spacing: -0.02em;
     }
-    .login-wrapper h3 {
+    .login-wrap h3 {
       font-size: 20px;
       font-weight: 400;
       color: var(--muted);
-      margin: 0 0 28px;
+      margin: 0 0 24px;
     }
-    .form-box {
+    .card-form {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
@@ -68,10 +69,8 @@
       display: block;
       font-size: 14px;
       margin-bottom: 8px;
-      color: var(--text);
     }
-    input[type="text"],
-    select {
+    input[type="text"] {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
@@ -81,8 +80,7 @@
       font-size: 15px;
       outline: none;
     }
-    input[type="text"]:focus,
-    select:focus {
+    input[type="text"]:focus {
       border-color: var(--accent);
     }
     .btn {
@@ -96,7 +94,6 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
       transition: background 0.15s, border-color 0.15s;
     }
     .btn:hover {
@@ -119,18 +116,18 @@
       width: 100%;
       margin-top: 8px;
     }
-    .error-msg {
+    .err-box {
       margin-top: 12px;
-      background: rgba(239, 68, 68, 0.16);
-      border: 1px solid #ef4444;
-      color: #fecaca;
+      background: var(--err-bg);
+      border: 1px solid var(--err-border);
+      color: var(--err-text);
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 14px;
     }
 
-    /* Main App Layout (Sidebar + Centered Main Column) */
-    .app-shell {
+    /* Main Room Layout */
+    .room-shell {
       display: none;
       min-height: calc(100vh - 36px);
     }
@@ -150,13 +147,14 @@
       margin: 6px 0;
       color: #e5e7eb;
     }
-    .info-pill {
+    .info-box {
       background: var(--info-bg);
       border-left: 4px solid #38bdf8;
       padding: 10px 12px;
       border-radius: 6px;
       font-size: 13.5px;
-      margin: 10px 0 14px;
+      margin: 10px 0 12px;
+      line-height: 1.45;
     }
     .warn-box {
       background: var(--warn-bg);
@@ -173,19 +171,19 @@
       border-top: 1px solid var(--border);
       margin: 18px 0;
     }
-    .file-drop {
+    .upload-box {
       background: var(--surface);
       border: 1px dashed #4b5563;
       border-radius: 8px;
       padding: 12px;
       margin-top: 6px;
     }
-    .file-drop input[type="file"] {
+    .upload-box input[type="file"] {
       width: 100%;
       font-size: 13px;
       color: var(--muted);
     }
-    .file-hint {
+    .upload-sub {
       font-size: 11.5px;
       color: var(--muted);
       margin-top: 6px;
@@ -216,23 +214,22 @@
       border-radius: 4px;
       color: #f472b6;
     }
-    .instructions-box {
+    .instructions {
       background: var(--info-bg);
       border-left: 4px solid #38bdf8;
       padding: 12px 14px;
       border-radius: 8px;
       font-size: 14.5px;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
       line-height: 1.45;
     }
 
-    /* Chat Messages */
-    .sys-msg {
+    .sys-line {
       font-size: 13px;
       color: var(--muted);
-      margin: 12px 0;
+      margin: 10px 0;
     }
-    .chat-row {
+    .msg-card {
       display: flex;
       gap: 12px;
       padding: 14px;
@@ -241,10 +238,10 @@
       background: var(--surface);
       border: 1px solid var(--border);
     }
-    .chat-row.assistant {
+    .msg-card.assistant {
       background: #161d28;
     }
-    .avatar {
+    .badge-icon {
       width: 34px;
       height: 34px;
       border-radius: 8px;
@@ -255,23 +252,22 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-    .chat-row.user .avatar {
+    .msg-card.user .badge-icon {
       background: #2563eb;
       color: #fff;
     }
-    .chat-row.assistant .avatar {
+    .msg-card.assistant .badge-icon {
       background: #10b981;
       color: #06281e;
     }
-    .chat-body {
+    .msg-text {
       font-size: 15px;
       line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
     }
 
-    /* Bottom Chat Input Bar */
-    .chat-bar-wrap {
+    .input-dock {
       position: fixed;
       left: 310px;
       right: 0;
@@ -281,7 +277,7 @@
       display: flex;
       justify-content: center;
     }
-    .chat-form {
+    .input-bar {
       width: 100%;
       max-width: 720px;
       display: flex;
@@ -292,14 +288,14 @@
       padding: 6px 8px 6px 14px;
       align-items: center;
     }
-    .chat-form input {
+    .input-bar input {
       flex: 1;
       background: transparent !important;
       border: none !important;
       padding: 8px 4px !important;
       font-size: 15px;
     }
-    .chat-form button {
+    .input-bar button {
       background: var(--accent);
       color: #fff;
       border: none;
@@ -308,72 +304,65 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .chat-form button:hover {
+    .input-bar button:hover {
       background: var(--accent-hover);
     }
 
     @media (max-width: 820px) {
-      .app-shell { flex-direction: column; }
+      .room-shell { flex-direction: column; }
       .sidebar { width: 100%; border-right: none; border-bottom: 1px solid var(--border); }
-      .chat-bar-wrap { left: 0; }
+      .input-dock { left: 0; }
     }
   </style>
 </head>
 <body>
   <div class="top-banner">
-    <strong>UNDER CONSTRUCTION:</strong> Live PDF processing (OCR + FAISS) and <code>@ai</code> Ollama inference require an active GPU/Colab runtime and are paused on this static page.
+    <strong>Under Construction:</strong> This static page mirrors the DocMind UI, while PDF OCR/FAISS indexing and <code>@ai</code> Ollama responses require an active GPU/Colab runtime.
   </div>
 
-  <!-- Login View -->
-  <div id="loginView" class="login-wrapper">
+  <!-- Login Screen -->
+  <div id="loginScreen" class="login-wrap">
     <h1>DocMind</h1>
     <h3>Enter your name to join the DocMind collaborative room</h3>
 
-    <form class="form-box" onsubmit="handleLogin(event)">
+    <form class="card-form" onsubmit="joinRoom(event)">
       <label for="nameInput">Your Name</label>
-      <input id="nameInput" type="text" placeholder="e.g., Tariq" autocomplete="off" />
+      <input id="nameInput" type="text" autocomplete="off" />
       <button type="submit" class="btn btn-primary">Join DocMind</button>
-      <div id="loginError" class="error-msg" style="display: none;">Please enter a valid name.</div>
+      <div id="loginErr" class="err-box" style="display: none;">Please enter a valid name.</div>
     </form>
   </div>
 
-  <!-- Main Room View -->
-  <div id="appView" class="app-shell">
+  <!-- Main DocMind Room -->
+  <div id="roomScreen" class="room-shell">
     <aside class="sidebar">
       <h2>Session Control</h2>
-      <p id="sidebarUser">User: </p>
-      <div class="info-pill">
+      <p id="sbUser"></p>
+      <div class="info-box">
         Current Model:<br />
-        <strong id="sidebarModelLabel">llama3.2:1b</strong>
+        <strong id="sbModel">llama3.2:1b</strong>
       </div>
 
-      <label for="modelSelect">Demo Model Switch (Preview)</label>
-      <select id="modelSelect" onchange="handleModelChange()">
-        <option value="llama3.2:1b" selected>llama3.2:1b</option>
-        <option value="qwen2.5:1.5b">qwen2.5:1.5b</option>
-        <option value="gemma2:2b">gemma2:2b</option>
-      </select>
-
-      <button type="button" class="btn btn-full" onclick="handleLogout()">Log Out / Change Name</button>
+      <button type="button" class="btn btn-full" onclick="logoutRoom()">Log Out / Change Name</button>
 
       <hr class="divider" />
 
       <h2>Shared Document</h2>
-      <div id="docStatusBox" class="warn-box">No PDF loaded yet.</div>
-      <div id="pdfFeedbackBox" style="display: none;"></div>
+      <div class="warn-box">No PDF loaded yet.</div>
+      <div id="pdfFeedback" style="display: none;"></div>
 
-      <div class="file-drop">
-        <label for="pdfUpload">Upload PDF for the group</label>
-        <input id="pdfUpload" type="file" accept=".pdf,application/pdf" />
-        <div class="file-hint">Limit 200MB per file • PDF (Static preview only)</div>
+      <div class="upload-box">
+        <label for="pdfInput">Upload PDF for the group</label>
+        <input id="pdfInput" type="file" accept=".pdf,application/pdf" />
+        <div class="upload-sub">Limit 200MB per file • PDF</div>
       </div>
 
-      <button type="button" class="btn btn-full" onclick="handleProcessPdf()">Process PDF</button>
+      <button type="button" class="btn btn-full" onclick="processPdfNotice()">Process PDF</button>
 
       <hr class="divider" />
 
-      <button type="button" class="btn btn-full" onclick="handleRefresh()">Refresh Messages</button>
-      <button type="button" class="btn btn-full" onclick="handleClear()">Clear Room History</button>
+      <button type="button" class="btn btn-full" onclick="renderMessages()">Refresh Messages</button>
+      <button type="button" class="btn btn-full" onclick="clearMessages()">Clear Room History</button>
     </aside>
 
     <main class="main-col">
@@ -381,42 +370,39 @@
         <h1>DocMind</h1>
         <div id="roomCaption" class="caption"></div>
 
-        <div class="instructions-box">
+        <div class="instructions">
           Instructions: Type normally to chat with friends in DocMind. Type '@ai [your question]' to ask about the uploaded PDF.
         </div>
 
-        <div id="messagesList"></div>
+        <div id="messagesContainer"></div>
       </div>
     </main>
 
-    <div class="chat-bar-wrap">
-      <form class="chat-form" onsubmit="handleSendMessage(event)">
-        <input id="chatInput" type="text" placeholder="Type a message or '@ai [question]'..." autocomplete="off" />
+    <div class="input-dock">
+      <form class="input-bar" onsubmit="sendMessage(event)">
+        <input id="chatBox" type="text" placeholder="Type a message or '@ai [question]'..." autocomplete="off" />
         <button type="submit">Send</button>
       </form>
     </div>
   </div>
 
   <script>
-    const state = {
-      loggedIn: false,
-      username: "",
-      activeModel: "llama3.2:1b",
-      messages: []
-    };
+    const ACTIVE_MODEL = "llama3.2:1b";
+    let username = "";
+    let messages = [];
 
-    function escapeHtml(text) {
-      return text
+    function esc(str) {
+      return String(str)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
 
-    function handleLogin(event) {
-      event.preventDefault();
+    function joinRoom(e) {
+      e.preventDefault();
       const input = document.getElementById("nameInput");
-      const err = document.getElementById("loginError");
+      const err = document.getElementById("loginErr");
       const cleanName = input.value.trim();
 
       if (!cleanName) {
@@ -425,58 +411,108 @@
       }
 
       err.style.display = "none";
-      state.username = cleanName;
-      state.loggedIn = true;
-      state.messages.push({
+      username = cleanName;
+      messages.push({
         role: "system",
         content: `${cleanName} has joined DocMind.`
       });
 
-      document.getElementById("loginView").style.display = "none";
-      document.getElementById("appView").style.display = "flex";
-      renderRoom();
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("roomScreen").style.display = "flex";
+      syncHeader();
+      renderMessages();
     }
 
-    function handleLogout() {
-      state.loggedIn = false;
-      state.username = "";
+    function logoutRoom() {
+      username = "";
       document.getElementById("nameInput").value = "";
-      document.getElementById("appView").style.display = "none";
-      document.getElementById("loginView").style.display = "block";
+      document.getElementById("roomScreen").style.display = "none";
+      document.getElementById("loginScreen").style.display = "block";
     }
 
-    function handleModelChange() {
-      state.activeModel = document.getElementById("modelSelect").value;
-      renderRoom();
+    function syncHeader() {
+      document.getElementById("sbUser").textContent = `User: ${username}`;
+      document.getElementById("sbModel").textContent = ACTIVE_MODEL;
+      document.getElementById("roomCaption").innerHTML =
+        `Logged in as: ${esc(username)} | Active LLM: <code>${esc(ACTIVE_MODEL)}</code>`;
     }
 
-    function handleProcessPdf() {
-      const fileInput = document.getElementById("pdfUpload");
-      const feedback = document.getElementById("pdfFeedbackBox");
-      const selected = fileInput.files && fileInput.files[0];
-      const fileLabel = selected ? `"${selected.name}"` : "the selected PDF";
+    function processPdfNotice() {
+      const fileInput = document.getElementById("pdfInput");
+      const box = document.getElementById("pdfFeedback");
+      const file = fileInput.files && fileInput.files[0];
+      const namePart = file ? ` for "${file.name}"` : "";
 
-      feedback.className = "warn-box";
-      feedback.style.display = "block";
-      feedback.textContent =
-        `Under Construction: Cannot process ${fileLabel} (PyPDFLoader / pytesseract OCR / FAISS indexing) on this static GitHub Pages site. An active GPU/Colab runtime is required.`;
+      box.className = "warn-box";
+      box.style.display = "block";
+      box.textContent =
+        `Under Construction: PDF processing${namePart} (OCR fallback, 500-char chunking, and FAISS indexing) requires an active GPU/Colab backend and is unavailable on this static site.`;
     }
 
-    function handleSendMessage(event) {
-      event.preventDefault();
-      const input = document.getElementById("chatInput");
-      const raw = input.value;
-      const trimmed = raw.trim();
-      if (!trimmed) return;
+    function sendMessage(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatBox");
+      const text = input.value.trim();
+      if (!text) return;
 
-      state.messages.push({
+      messages.push({
         role: "user",
-        sender: state.username || "Anonymous",
-        content: trimmed
+        sender: username || "Anonymous",
+        content: text
       });
 
-      if (trimmed.toLowerCase().startsWith("@ai")) {
-        const question = trimmed.slice(3).trim();
-        const body = question
-          ? `**Under Construction:** Live RAG retrieval (FAISS k=2 with \`all-MiniLM-L6-v2\`) and local inference with \`${state.activeModel}\` are not available on this static page.\n\nYour question *"${question}"* requires a running Ollama + Streamlit runtime.`
-          : `**Under Construction
+      if (text.toLowerCase().startsWith("@ai")) {
+        const question = text.slice(3).trim();
+        const reply = question
+          ? `Under Construction: Live RAG answers from ${ACTIVE_MODEL} require an active Ollama + Colab runtime and are not connected on this static page. Your question was: "${question}"`
+          : `Under Construction: Please type a question after the @ai prefix. Live ${ACTIVE_MODEL} responses require an active GPU/Colab runtime.`;
+
+        messages.push({
+          role: "assistant",
+          sender: "DocMind AI",
+          model: ACTIVE_MODEL,
+          content: reply
+        });
+      }
+
+      input.value = "";
+      renderMessages();
+    }
+
+    function clearMessages() {
+      messages = [];
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const container = document.getElementById("messagesContainer");
+      container.innerHTML = "";
+
+      for (const msg of messages) {
+        if (msg.role === "system") {
+          const el = document.createElement("div");
+          el.className = "sys-line";
+          el.textContent = msg.content;
+          container.appendChild(el);
+        } else if (msg.role === "assistant") {
+          const card = document.createElement("div");
+          card.className = "msg-card assistant";
+          card.innerHTML = `
+            <div class="badge-icon">AI</div>
+            <div class="msg-text"><strong>DocMind AI (${esc(msg.model || ACTIVE_MODEL)}):</strong>\n\n${esc(msg.content)}</div>
+          `;
+          container.appendChild(card);
+        } else {
+          const card = document.createElement("div");
+          card.className = "msg-card user";
+          card.innerHTML = `
+            <div class="badge-icon">${esc((msg.sender || "A").slice(0, 1).toUpperCase())}</div>
+            <div class="msg-text"><strong>${esc(msg.sender || "Anonymous")}:</strong> ${esc(msg.content)}</div>
+          `;
+          container.appendChild(card);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
