@@ -5,60 +5,130 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DocMind — Under Construction</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #0b1120;
       color: #f8fafc;
+      margin: 0;
+      min-height: 100vh;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 20px;
+      padding: 24px;
     }
     .card {
-      max-width: 560px;
+      max-width: 640px;
       width: 100%;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 14px;
+      background: #111827;
+      border: 1px solid #1f2937;
+      border-radius: 16px;
       padding: 28px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
     }
     .badge {
       display: inline-block;
       background: #f59e0b;
-      color: #0f172a;
-      font-weight: 700;
+      color: #111827;
       font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
-    h1 { margin: 0 0 8px; font-size: 28px; }
-    p { color: #cbd5e1; line-height: 1.5; }
-    .box {
-      margin-top: 18px;
-      padding: 14px;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+    }
+    .subtitle {
+      margin: 0 0 18px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .spec {
+      background: #1f2937;
+      border: 1px solid #374151;
       border-radius: 10px;
-      background: #0f172a;
-      border: 1px dashed #475569;
+      padding: 12px;
+      font-size: 13px;
+    }
+    .spec strong {
+      display: block;
+      color: #38bdf8;
+      margin-bottom: 4px;
+    }
+    .spec span {
+      color: #e2e8f0;
+    }
+    .preview-box {
+      background: #0b1120;
+      border: 1px dashed #4b5563;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .preview-box h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      color: #f1f5f9;
+    }
+    .field {
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="file"] {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #374151;
+      background: #111827;
+      color: #f8fafc;
+      font-size: 14px;
     }
     button {
-      margin-top: 10px;
       background: #38bdf8;
-      color: #0f172a;
+      color: #0b1120;
       border: none;
-      padding: 10px 16px;
       border-radius: 8px;
-      font-weight: 600;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
     }
-    .notice {
-      margin-top: 12px;
-      color: #fbbf24;
-      font-size: 14px;
+    button:hover {
+      background: #7dd3fc;
+    }
+    .status-banner {
       display: none;
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid #f59e0b;
+      color: #fde68a;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .footer-note {
+      margin-top: 16px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+    .footer-note a {
+      color: #38bdf8;
+      text-decoration: none;
     }
   </style>
 </head>
@@ -66,26 +136,75 @@
   <div class="card">
     <span class="badge">UNDER CONSTRUCTION</span>
     <h1>DocMind</h1>
-    <p>
-      Collaborative study room &amp; local document Q&amp;A is currently under construction.
-      Because full RAG and local model inference require GPU/runtime compute, live PDF
-      processing and Q&amp;A are paused on this static page.
+    <p class="subtitle">
+      Collaborative study room and local PDF RAG assistant (Streamlit + LangChain + Ollama + FAISS
+      with Tesseract OCR fallback). Because local model inference and vector search run on an
+      active runtime rather than static hosting, live PDF processing and <code>@ai</code> answers
+      are currently under construction on this site.
     </p>
 
-    <div class="box">
-      <label for="pdfInput"><strong>Try PDF / Question Preview:</strong></label><br /><br />
-      <input id="pdfInput" type="file" accept="application/pdf" /><br /><br />
-      <input id="qInput" type="text" placeholder="Ask a question..." style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; box-sizing: border-box;" />
-      <button type="button" onclick="showConstruction()">Submit</button>
-      <div id="statusMsg" class="notice">
-        Under construction: PDF upload and AI question answering require an active GPU/Ollama runtime and are not live on this static site yet.
+    <div class="specs">
+      <div class="spec">
+        <strong>Models</strong>
+        <span><code>llama3.2:1b</code>, <code>qwen2.5:1.5b</code>, <code>gemma2:2b</code></span>
+      </div>
+      <div class="spec">
+        <strong>Retrieval &amp; OCR</strong>
+        <span><code>all-MiniLM-L6-v2</code>, FAISS (<code>k=2</code>), <code>pytesseract</code> OCR</span>
+      </div>
+      <div class="spec">
+        <strong>Chunking</strong>
+        <span>500 chars with 100 overlap</span>
       </div>
     </div>
+
+    <div class="preview-box">
+      <h2>DocMind Study Room Preview</h2>
+      <form onsubmit="handlePreviewSubmit(event)">
+        <div class="field">
+          <label for="pdfFile">Upload PDF for the group</label>
+          <input id="pdfFile" type="file" accept="application/pdf" />
+        </div>
+        <div class="field">
+          <label for="chatPrompt">Message or <code>@ai [your question]</code></label>
+          <input id="chatPrompt" type="text" placeholder="@ai Summarize the main points of this PDF..." />
+        </div>
+        <button type="submit">Send to DocMind</button>
+      </form>
+
+      <div id="underConstructionMsg" class="status-banner"></div>
+    </div>
+
+    <p class="footer-note">
+      Domain: <strong>docmind.ink</strong> &bull; Code repository:
+      <a href="https://github.com/tariqulislam018/docmind-site" target="_blank" rel="noopener noreferrer">
+        tariqulislam018/docmind-site
+      </a>
+    </p>
   </div>
 
   <script>
-    function showConstruction() {
-      document.getElementById("statusMsg").style.display = "block";
+    function handlePreviewSubmit(event) {
+      event.preventDefault();
+      const fileInput = document.getElementById("pdfFile");
+      const promptInput = document.getElementById("chatPrompt");
+      const banner = document.getElementById("underConstructionMsg");
+
+      const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : null;
+      const question = promptInput.value.trim();
+
+      let details = "DocMind is currently under construction on this static page. ";
+      if (fileName) {
+        details += `Selected file "${fileName}" cannot be processed here because PDF ingestion, OCR, FAISS indexing, and Ollama inference require an active backend runtime. `;
+      }
+      if (question) {
+        details += `Your query ("${question}") was not sent to a live model.`;
+      } else if (!fileName) {
+        details += "Uploading a PDF or asking an @ai question requires an active Ollama + Streamlit runtime.";
+      }
+
+      banner.textContent = details;
+      banner.style.display = "block";
     }
   </script>
 </body>
