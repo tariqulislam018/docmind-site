@@ -33,7 +33,6 @@
       min-height: 100vh;
     }
 
-    /* Main Layout */
     .app-shell {
       display: flex;
       min-height: 100vh;
@@ -59,7 +58,7 @@
       padding: 14px 16px;
       font-size: 14px;
       line-height: 1.45;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .st-btn {
       background: var(--bg);
@@ -164,7 +163,7 @@
     .main-inner h1 {
       font-size: 42px;
       font-weight: 700;
-      margin: 0 0 8px;
+      margin: 0 0 14px;
       letter-spacing: -0.02em;
       color: var(--text);
     }
@@ -190,11 +189,11 @@
       margin-bottom: 18px;
     }
 
-    /* Chat Messages */
+    /* Q&A Entries */
     .chat-entry {
       display: flex;
       gap: 12px;
-      padding: 10px 0;
+      padding: 12px 0;
       align-items: flex-start;
     }
     .chat-avatar {
@@ -288,15 +287,18 @@
 <body>
   <div class="app-shell">
     <aside class="sidebar">
+      <h2>Model</h2>
       <div class="model-box">
         Current Model: <strong>gemma2:2b</strong>
       </div>
 
-      <h2>Shared Document</h2>
+      <hr class="divider" />
+
+      <h2>Document</h2>
       <div id="docStatusBanner" class="doc-status warn">No PDF loaded yet.</div>
       <div id="pdfFeedback" class="feedback-box"></div>
 
-      <span class="upload-label">Upload PDF for the group</span>
+      <span class="upload-label">Upload PDF</span>
       <div class="dropzone">
         <div class="dropzone-top">
           <button type="button" class="st-btn" onclick="triggerPdfPicker()">&#8679; Upload</button>
@@ -312,8 +314,7 @@
 
       <hr class="divider" />
 
-      <button type="button" class="st-btn st-btn-block" onclick="renderMessages()">Refresh Messages</button>
-      <button type="button" class="st-btn st-btn-block st-btn-spaced" onclick="clearHistory()">Clear Room History</button>
+      <button type="button" class="st-btn st-btn-block" onclick="clearHistory()">Clear History</button>
     </aside>
 
     <main class="main-area">
@@ -324,7 +325,7 @@
         </div>
 
         <div class="instructions-banner">
-          Instructions: Upload a PDF in the sidebar, then ask a question to the AI about the uploaded PDF.
+          Instructions: Upload a PDF on the left, click Process PDF, and ask a question about the uploaded PDF below.
         </div>
 
         <div id="chatFeed"></div>
@@ -333,8 +334,8 @@
 
     <div class="chat-dock">
       <form class="chat-bar" onsubmit="handleQuestionSubmit(event)">
-        <input id="questionInput" type="text" placeholder="Ask a question to the AI about the PDF..." autocomplete="off" />
-        <button type="submit" class="send-arrow" title="Ask AI" aria-label="Ask AI">&#8593;</button>
+        <input id="questionInput" type="text" placeholder="Ask a question about the uploaded PDF..." autocomplete="off" />
+        <button type="submit" class="send-arrow" title="Ask" aria-label="Ask">&#8593;</button>
       </form>
     </div>
   </div>
@@ -442,22 +443,17 @@
     function handleQuestionSubmit(e) {
       e.preventDefault();
       const input = document.getElementById("questionInput");
-      const raw = input.value.trim();
-      if (!raw) return;
-
-      const question = raw.toLowerCase().startsWith("@ai") ? raw.slice(3).trim() : raw;
+      const question = input.value.trim();
+      if (!question) return;
 
       messages.push({
         role: "user",
-        sender: "You",
-        content: question || raw
+        content: question
       });
 
       let reply = "";
       if (!activeDocName || !docChunks.length) {
-        reply = "Please upload and process a PDF document in the sidebar first.";
-      } else if (!question) {
-        reply = "Please type a question about the uploaded PDF.";
+        reply = "Please upload and process a PDF document first.";
       } else {
         const top = findTopPassages(question, 2);
         reply = `Relevant passages from ${activeDocName}:\n\n${top.join("\n\n")}`;
@@ -492,19 +488,16 @@
           `;
           feed.appendChild(row);
         } else {
-          const sender = msg.sender || "You";
           const row = document.createElement("div");
           row.className = "chat-entry user";
           row.innerHTML = `
-            <div class="chat-avatar">${escapeHtml(sender.slice(0, 1).toUpperCase())}</div>
-            <div class="chat-text"><strong>${escapeHtml(sender)}:</strong> ${escapeHtml(msg.content)}</div>
+            <div class="chat-avatar">Q</div>
+            <div class="chat-text"><strong>Question:</strong> ${escapeHtml(msg.content)}</div>
           `;
           feed.appendChild(row);
         }
       }
     }
-
-    renderMessages();
   </script>
 </body>
 </html>
