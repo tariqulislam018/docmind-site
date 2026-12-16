@@ -65,4 +65,560 @@
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
-      border: 1px solid var
+      border: 1px solid var(--border);
+      background: var(--sidebar-bg);
+      color: var(--text);
+      font-size: 15px;
+      outline: none;
+    }
+    .login-card input:focus {
+      background: var(--bg);
+      border-color: #ff4b4b;
+    }
+
+    /* Main Layout */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 310px;
+      flex-shrink: 0;
+      background: var(--sidebar-bg);
+      padding: 36px 22px 32px;
+    }
+    .sidebar h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    .sidebar-user {
+      font-size: 14px;
+      margin: 0 0 14px;
+      color: var(--text);
+    }
+    .model-box {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    .st-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--btn-border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+    .st-btn:hover {
+      background: var(--btn-hover);
+      border-color: #b8bec8;
+    }
+    .st-btn-block {
+      width: 100%;
+    }
+    .st-btn-spaced {
+      margin-top: 10px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .doc-status {
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+    .doc-status.warn {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+    }
+    .doc-status.ok {
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .feedback-box {
+      display: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    .feedback-box.ok {
+      display: block;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .feedback-box.err {
+      display: block;
+      background: var(--err-bg);
+      color: var(--err-text);
+    }
+    .upload-label {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .dropzone {
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 14px 12px;
+    }
+    .dropzone-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dropzone-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Main Content */
+    .main-area {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      padding: 56px 32px 115px;
+      background: var(--bg);
+    }
+    .main-inner {
+      width: 100%;
+      max-width: 740px;
+    }
+    .main-inner h1 {
+      font-size: 42px;
+      font-weight: 700;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .caption-line {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .caption-line code {
+      background: var(--sidebar-bg);
+      color: #d94848;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+    .instructions-banner {
+      background: var(--info-bg);
+      color: var(--info-text);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+
+    /* Chat Messages */
+    .system-note {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0;
+    }
+    .chat-entry {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      align-items: flex-start;
+    }
+    .chat-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .chat-entry.user .chat-avatar {
+      background: #ff4b4b;
+      color: #ffffff;
+    }
+    .chat-entry.assistant .chat-avatar {
+      background: var(--sidebar-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .chat-text {
+      font-size: 15px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding-top: 3px;
+    }
+
+    /* Bottom Chat Input */
+    .chat-dock {
+      position: fixed;
+      left: 310px;
+      right: 0;
+      bottom: 0;
+      background: var(--bg);
+      padding: 14px 32px 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .chat-bar {
+      width: 100%;
+      max-width: 740px;
+      display: flex;
+      align-items: center;
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 6px 10px 6px 14px;
+    }
+    .chat-bar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 15px;
+      padding: 8px 6px;
+      outline: none;
+    }
+    .chat-bar input::placeholder {
+      color: #8a909d;
+    }
+    .send-arrow {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: #8a909d;
+      font-size: 17px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .send-arrow:hover {
+      background: #e2e6ed;
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { width: 100%; padding: 24px 18px; }
+      .main-area { padding: 32px 18px 110px; }
+      .chat-dock { left: 0; padding: 12px 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login View (only visible after clicking "Log Out / Change Name") -->
+  <div id="loginView" class="login-wrap">
+    <h1>DocuMind Study Room</h1>
+    <h3>Enter your name to join the study room</h3>
+    <form class="login-card" onsubmit="handleLogin(event)">
+      <label for="loginNameInput">Your Name</label>
+      <input id="loginNameInput" type="text" placeholder="Enter your name" autocomplete="off" />
+      <button type="submit" class="st-btn st-btn-spaced">Join Study Room</button>
+    </form>
+  </div>
+
+  <!-- Main Study Room View -->
+  <div id="appView" class="app-shell">
+    <aside class="sidebar">
+      <h2>Session Control</h2>
+      <p id="sidebarUserText" class="sidebar-user">User: XYZ</p>
+      <div class="model-box">
+        Current Model: <strong id="sidebarModelText">gemma2:2b</strong>
+      </div>
+      <button type="button" class="st-btn st-btn-block" onclick="logoutToLogin()">Log Out / Change Name</button>
+
+      <hr class="divider" />
+
+      <h2>Shared Document</h2>
+      <div id="docStatusBanner" class="doc-status warn">No PDF loaded yet.</div>
+      <div id="pdfFeedback" class="feedback-box"></div>
+
+      <span class="upload-label">Upload PDF for the group</span>
+      <div class="dropzone">
+        <div class="dropzone-top">
+          <button type="button" class="st-btn" onclick="triggerPdfPicker()">&#8679; Upload</button>
+          <span id="selectedFileName" style="font-size:12.5px;color:#6c727f;"></span>
+        </div>
+        <input id="pdfInput" type="file" accept=".pdf,application/pdf" style="display:none;" onchange="onPdfSelected()" />
+        <div class="dropzone-meta">200MB per file &bull; PDF</div>
+      </div>
+
+      <button id="processPdfBtn" type="button" class="st-btn st-btn-block st-btn-spaced" style="display:none;" onclick="processPdf()">
+        Process PDF
+      </button>
+
+      <hr class="divider" />
+
+      <button type="button" class="st-btn st-btn-block" onclick="renderMessages()">Refresh Messages</button>
+      <button type="button" class="st-btn st-btn-block st-btn-spaced" onclick="clearHistory()">Clear Room History</button>
+    </aside>
+
+    <main class="main-area">
+      <div class="main-inner">
+        <h1>DocuMind Study Room</h1>
+        <div id="headerCaption" class="caption-line">
+          Logged in as: XYZ | Active LLM: <code>gemma2:2b</code>
+        </div>
+
+        <div class="instructions-banner">
+          Instructions: Type normally to chat with friends. Type '@ai [your question]' to ask the bot about the uploaded PDF.
+        </div>
+
+        <div id="chatFeed">
+          <div class="system-note">XYZ has joined the study room.</div>
+        </div>
+      </div>
+    </main>
+
+    <div class="chat-dock">
+      <form class="chat-bar" onsubmit="handleChatSubmit(event)">
+        <input id="chatInput" type="text" placeholder="Type a message or '@ai [question]'..." autocomplete="off" />
+        <button type="submit" class="send-arrow" title="Send" aria-label="Send">&#8593;</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const ACTIVE_MODEL = "gemma2:2b";
+    let currentUser = "XYZ";
+    let activeDocName = null;
+    let docChunks = [];
+    let messages = [
+      { role: "system", content: "XYZ has joined the study room." }
+    ];
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function syncSessionUI() {
+      document.getElementById("sidebarUserText").textContent = `User: ${currentUser}`;
+      document.getElementById("sidebarModelText").textContent = ACTIVE_MODEL;
+      document.getElementById("headerCaption").innerHTML =
+        `Logged in as: ${escapeHtml(currentUser)} | Active LLM: <code>${escapeHtml(ACTIVE_MODEL)}</code>`;
+    }
+
+    function logoutToLogin() {
+      document.getElementById("loginNameInput").value = "";
+      document.getElementById("appView").style.display = "none";
+      document.getElementById("loginView").style.display = "block";
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById("loginNameInput").value.trim();
+      if (!val) return;
+      currentUser = val;
+      messages.push({ role: "system", content: `${currentUser} has joined the study room.` });
+      document.getElementById("loginView").style.display = "none";
+      document.getElementById("appView").style.display = "flex";
+      syncSessionUI();
+      renderMessages();
+    }
+
+    function triggerPdfPicker() {
+      document.getElementById("pdfInput").click();
+    }
+
+    function onPdfSelected() {
+      const input = document.getElementById("pdfInput");
+      const file = input.files && input.files[0];
+      const nameSpan = document.getElementById("selectedFileName");
+      const processBtn = document.getElementById("processPdfBtn");
+      if (file) {
+        nameSpan.textContent = file.name;
+        processBtn.style.display = "inline-flex";
+      } else {
+        nameSpan.textContent = "";
+        processBtn.style.display = "none";
+      }
+    }
+
+    function splitIntoChunks(text, chunkSize = 500, overlap = 100) {
+      const cleaned = text.replace(/\s+/g, " ").trim();
+      if (!cleaned) return [];
+      const out = [];
+      const step = Math.max(1, chunkSize - overlap);
+      for (let i = 0; i < cleaned.length; i += step) {
+        out.push(cleaned.slice(i, i + chunkSize));
+      }
+      return out;
+    }
+
+    function findTopPassages(query, k = 2) {
+      const words = query.toLowerCase().split(/\W+/).filter((w) => w.length > 2);
+      if (!words.length || !docChunks.length) return docChunks.slice(0, k);
+      return docChunks
+        .map((chunk) => {
+          const lower = chunk.toLowerCase();
+          const score = words.reduce((sum, w) => sum + (lower.includes(w) ? 1 : 0), 0);
+          return { chunk, score };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, k)
+        .map((item) => item.chunk);
+    }
+
+    async function processPdf() {
+      const input = document.getElementById("pdfInput");
+      const file = input.files && input.files[0];
+      const feedback = document.getElementById("pdfFeedback");
+      const banner = document.getElementById("docStatusBanner");
+      if (!file) return;
+
+      try {
+        const bytes = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: bytes }).promise;
+        let fullText = "";
+
+        for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+          const page = await pdf.getPage(pageNum);
+          const content = await page.getTextContent();
+          fullText += " " + content.items.map((item) => item.str).join(" ");
+        }
+
+        const chunks = splitIntoChunks(fullText, 500, 100);
+        if (!chunks.length) {
+          feedback.className = "feedback-box err";
+          feedback.textContent = "No selectable text found in this PDF.";
+          return;
+        }
+
+        docChunks = chunks;
+        activeDocName = file.name;
+        banner.className = "doc-status ok";
+        banner.textContent = `Active PDF: ${activeDocName}`;
+
+        feedback.className = "feedback-box ok";
+        feedback.textContent = `Processed ${chunks.length} chunks from ${file.name}.`;
+
+        messages.push({
+          role: "system",
+          content: `${currentUser} uploaded and processed: ${file.name}`
+        });
+        renderMessages();
+      } catch (err) {
+        feedback.className = "feedback-box err";
+        feedback.textContent = `Failed to process PDF: ${err.message}`;
+      }
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      messages.push({
+        role: "user",
+        sender: currentUser,
+        content: text
+      });
+
+      if (text.toLowerCase().startsWith("@ai")) {
+        const question = text.slice(3).trim();
+        let reply = "";
+
+        if (!activeDocName || !docChunks.length) {
+          reply = "Please upload and process a PDF document in the sidebar first.";
+        } else if (!question) {
+          reply = "Please type a question after the @ai prefix.";
+        } else {
+          const top = findTopPassages(question, 2);
+          reply = `Relevant passages from ${activeDocName}:\n\n${top.join("\n\n")}`;
+        }
+
+        messages.push({
+          role: "assistant",
+          model: ACTIVE_MODEL,
+          content: reply
+        });
+      }
+
+      input.value = "";
+      renderMessages();
+    }
+
+    function clearHistory() {
+      messages = [];
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const feed = document.getElementById("chatFeed");
+      feed.innerHTML = "";
+
+      for (const msg of messages) {
+        if (msg.role === "system") {
+          const div = document.createElement("div");
+          div.className = "system-note";
+          div.textContent = msg.content;
+          feed.appendChild(div);
+        } else if (msg.role === "assistant") {
+          const row = document.createElement("div");
+          row.className = "chat-entry assistant";
+          row.innerHTML = `
+            <div class="chat-avatar">AI</div>
+            <div class="chat-text"><strong>DocuMind AI (${escapeHtml(msg.model || ACTIVE_MODEL)}):</strong>\n\n${escapeHtml(msg.content)}</div>
+          `;
+          feed.appendChild(row);
+        } else {
+          const sender = msg.sender || "Anonymous";
+          const row = document.createElement("div");
+          row.className = "chat-entry user";
+          row.innerHTML = `
+            <div class="chat-avatar">${escapeHtml(sender.slice(0, 1).toUpperCase())}</div>
+            <div class="chat-text"><strong>${escapeHtml(sender)}:</strong> ${escapeHtml(msg.content)}</div>
+          `;
+          feed.appendChild(row);
+        }
+      }
+    }
+
+    syncSessionUI();
+    renderMessages();
+  </script>
+</body>
+</html>
