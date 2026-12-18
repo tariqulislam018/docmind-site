@@ -139,13 +139,25 @@
       width: 100%;
       max-width: 740px;
     }
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
     .main-inner h1 {
-      font-size: 38px;
+      font-size: 42px;
       font-weight: 700;
-      margin: 0 0 14px;
+      margin: 0;
       letter-spacing: -0.02em;
       color: var(--text);
-      line-height: 1.2;
+      line-height: 1.15;
+    }
+    .gift-note {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--muted);
     }
     .caption-line {
       font-size: 13px;
@@ -303,7 +315,10 @@
 
     <main class="main-area">
       <div class="main-inner">
-        <h1>DocMind Study Room (A gift from Arian Khan to all the learners)</h1>
+        <div class="title-row">
+          <h1>DocMind Study Room</h1>
+          <span class="gift-note">(A gift from Arian Khan to all the learners)</span>
+        </div>
         <div class="caption-line">
           Active LLM: <code>gemma2:2b</code>
         </div>
