@@ -145,6 +145,15 @@
       margin: 0 0 14px;
       letter-spacing: -0.02em;
       color: var(--text);
+      line-height: 1.15;
+    }
+    .title-gift {
+      display: block;
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: 0;
+      margin-top: 6px;
     }
     .caption-line {
       font-size: 13px;
@@ -203,6 +212,11 @@
       word-break: break-word;
       padding-top: 3px;
     }
+    .thinking-note {
+      font-size: 14px;
+      color: var(--muted);
+      padding: 10px 0;
+    }
 
     /* Bottom Question Input */
     .chat-dock {
@@ -254,6 +268,10 @@
       background: #e2e6ed;
       color: var(--text);
     }
+    .send-arrow:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
 
     @media (max-width: 820px) {
       .app-shell { flex-direction: column; }
@@ -297,23 +315,27 @@
 
     <main class="main-area">
       <div class="main-inner">
-        <h1>DocuMind Study Room</h1>
+        <h1>
+          DocMind Study Room
+          <span class="title-gift">(A gift from Arian Khan to all the learners)</span>
+        </h1>
         <div class="caption-line">
           Active LLM: <code>gemma2:2b</code>
         </div>
 
         <div class="instructions-banner">
-          Instructions: Upload a PDF on the left and ask a question about the uploaded PDF below.
+          Instructions: Upload a PDF and process it on the left, then ask a question about the uploaded PDF below.
         </div>
 
         <div id="chatFeed"></div>
+        <div id="thinkingIndicator" class="thinking-note" style="display:none;">Checking server capacity...</div>
       </div>
     </main>
 
     <div class="chat-dock">
       <form class="chat-bar" onsubmit="handleQuestionSubmit(event)">
         <input id="questionInput" type="text" placeholder="Ask a question about the uploaded PDF..." autocomplete="off" />
-        <button type="submit" class="send-arrow" title="Ask" aria-label="Ask">&#8593;</button>
+        <button id="sendBtn" type="submit" class="send-arrow" title="Ask" aria-label="Ask">&#8593;</button>
       </form>
     </div>
   </div>
@@ -321,6 +343,7 @@
   <script>
     const ACTIVE_MODEL = "gemma2:2b";
     let pdfProcessed = false;
+    let isResponding = false;
     let messages = [];
 
     function escapeHtml(str) {
@@ -340,7 +363,12 @@
       const file = input.files && input.files[0];
       const nameSpan = document.getElementById("selectedFileName");
       const processBtn = document.getElementById("processPdfBtn");
+      const banner = document.getElementById("docStatus");
+
       pdfProcessed = false;
+      banner.className = "doc-status warn";
+      banner.textContent = "No PDF loaded yet.";
+
       if (file) {
         nameSpan.textContent = file.name;
         processBtn.style.display = "inline-flex";
@@ -354,11 +382,12 @@
       const input = document.getElementById("pdfInput");
       const file = input.files && input.files[0];
       const banner = document.getElementById("docStatus");
+
       if (!file) {
         messages.push({
           role: "assistant",
           model: ACTIVE_MODEL,
-          content: "please upload a pdf."
+          content: "Please upload a PDF."
         });
         renderMessages();
         return;
@@ -372,7 +401,11 @@
 
     function handleQuestionSubmit(e) {
       e.preventDefault();
+      if (isResponding) return;
+
       const input = document.getElementById("questionInput");
+      const sendBtn = document.getElementById("sendBtn");
+      const thinking = document.getElementById("thinkingIndicator");
       const text = input.value.trim();
       if (!text) return;
 
@@ -381,18 +414,34 @@
         content: text
       });
 
-      const reply = pdfProcessed
-        ? "Too many people are using it and the server is overloaded. Please try again later."
-        : "please upload a pdf.";
-
-      messages.push({
-        role: "assistant",
-        model: ACTIVE_MODEL,
-        content: reply
-      });
-
       input.value = "";
       renderMessages();
+
+      if (!pdfProcessed) {
+        messages.push({
+          role: "assistant",
+          model: ACTIVE_MODEL,
+          content: "Please upload a PDF."
+        });
+        renderMessages();
+        return;
+      }
+
+      isResponding = true;
+      sendBtn.disabled = true;
+      thinking.style.display = "block";
+
+      setTimeout(() => {
+        messages.push({
+          role: "assistant",
+          model: ACTIVE_MODEL,
+          content: "Too many people are using it right now and the server is overloaded. Please try again later."
+        });
+        isResponding = false;
+        sendBtn.disabled = false;
+        thinking.style.display = "none";
+        renderMessages();
+      }, 2000);
     }
 
     function clearHistory() {
@@ -410,7 +459,7 @@
           row.className = "chat-entry assistant";
           row.innerHTML = `
             <div class="chat-avatar">AI</div>
-            <div class="chat-text"><strong>DocuMind AI (${escapeHtml(msg.model || ACTIVE_MODEL)}):</strong>\n\n${escapeHtml(msg.content)}</div>
+            <div class="chat-text"><strong>DocMind AI (${escapeHtml(msg.model || ACTIVE_MODEL)}):</strong>\n\n${escapeHtml(msg.content)}</div>
           `;
           feed.appendChild(row);
         } else {
